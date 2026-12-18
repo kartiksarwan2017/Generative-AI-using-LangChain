@@ -18,7 +18,8 @@ vectorstore = FAISS.from_documents(docs, embeddings)
 
 # 4. Retrieve relevant chunks
 retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
-query = "What are the key takeaways from the document?"
+# query = "What are the key takeaways from the document?"
+query = input("Enter your prompt - ")
 retrieved_docs = retriever.invoke(query)
 retrieved_text = "\n\n".join([doc.page_content for doc in retrieved_docs])
 
